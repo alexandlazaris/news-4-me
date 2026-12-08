@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.2.0 (2026-12-08)
+
+### Features
+
+- Self hosted with docker + caddy + analytics
+  ([`d763c27`](https://github.com/alexandlazaris/news-4-me/commit/d763c27bb40bb58892d36faeae336a773aeb841d))
+
+
 ## v1.1.0 (2026-11-27)
 
 ### Continuous Integration
