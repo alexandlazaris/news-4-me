@@ -9,20 +9,20 @@ def home():
     get_tech_news = get_custom_news(
         endpoint="everything",
         params={
-            "sources": "the-verge,techcrunch",
-            "q": "programming OR gaming",
+            "q": '("PS2" OR "gamecube" OR "gba" OR "retro games" OR "classic video games")',
             "language": "en",
-            "pageSize": 10,
+            "sortBy": "publishedAt",
+            "pageSize": 5,
         },
     )
 
     get_sports_news = get_custom_news(
         endpoint="everything",
         params={
-            "q": '"EPL" OR "Champions League"',
+            "q": '"English Premier League" OR "Champions League"',
             "sortBy": "publishedAt",
             "language": "en",
-            "pageSize": 10,
+            "pageSize": 5,
         },
     )
 
@@ -32,7 +32,7 @@ def home():
             "q": '"greece history" OR "greek dancing" OR "Peloponnese"',
             "sortBy": "publishedAt",
             "language": "en",
-            "pageSize": 10,
+            "pageSize": 5,
         },
     )
 
@@ -50,7 +50,7 @@ def home():
             ),
             "language": "en",
             "sortBy": "publishedAt",
-            "pageSize": 10,
+            "pageSize": 5,
         },
     )
 
@@ -58,16 +58,26 @@ def home():
     results_sports = get_sports_news.get("articles", [])
     results_eu = get_eu_news.get("articles", [])
     results_dinosaurs = get_dinosaur_news.get("articles", [])
-    count_of_articles_fetched = results_tech.__len__() + results_sports.__len__() + results_eu.__len__() + results_dinosaurs.__len__()
+    count_of_articles_fetched = (
+        results_tech.__len__()
+        + results_sports.__len__()
+        + results_eu.__len__()
+        + results_dinosaurs.__len__()
+    )
     return render_template(
         "index.html",
         results_tech=results_tech,
         results_sports=results_sports,
         results_eu=results_eu,
         results_dinosaurs=results_dinosaurs,
-        count_of_articles_fetched=count_of_articles_fetched
+        count_of_articles_fetched=count_of_articles_fetched,
     )
 
 
+@app.route("/health")
+def health():
+    return {"status": "healthy"}, 200
+
 if __name__ == "__main__":
     app.run(debug=False)
+

@@ -1,0 +1,58 @@
+services:
+  news-app:
+    build: .
+    container_name: news-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "8787"
+    networks:
+      - news-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8787/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  goatcounter:
+    image: arp242/goatcounter:2.7
+    container_name: goatcounter
+    restart: unless-stopped
+    # command:
+    #   - serve
+    #   - -listen=:8787
+    #   - -tls=none
+    #   - -base-path=/stats
+    volumes:
+      - goatcounter-data:/home/goatcounter/goatcounter-data
+    ports:
+      - "127.0.0.1:8788:8080"
+    networks:
+      - news-network
+
+  caddy:
+    image: caddy:2
+    container_name: news-caddy
+    restart: unless-stopped
+    ports:
+      - "8787:80"
+    volumes:
+      - ./config/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - news-app
+      - goatcounter
+    networks:
+      - news-network
+
+networks:
+  news-network:
+    driver: bridge
+
+volumes:
+  goatcounter-data:
